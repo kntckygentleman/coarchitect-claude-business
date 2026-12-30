@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "enabled": false,
+  "default_cooldown_hours": 24,
+  "allowed_recipients": [],
+  "allowed_subject_prefixes": [],
+  "allowed_connectors": [
+    "gmail",
+    "outlook",
+    "ms365",
+    "email",
+    "mail"
+  ],
+  "require_empty_cc_bcc": true,
+  "example_recipients": [
+    "ops-lead@yourcompany.example",
+    "project-manager@yourcompany.example"
+  ],
+  "example_subject_prefixes": [
+    "[Overdue]",
+    "[Reminder]"
+  ],
+  "notes": "Disabled and fail-closed by default. Under debug mode, set enabled to true and add approved internal staff email addresses to allowed_recipients plus your overdue-reminder prefix to allowed_subject_prefixes."
+}

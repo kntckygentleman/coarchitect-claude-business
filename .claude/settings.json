@@ -1,0 +1,61 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .agents/scripts/workspace_hooks.py SessionStart",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .agents/scripts/workspace_hooks.py UserPromptSubmit",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|Read|Bash|Task|Agent|WebSearch|WebFetch|mcp__.*|mcp_.*|[Gg]mail[_.:-].*|[Oo]utlook[_.:-].*|[Ee]mail[_.:-].*|[Mm]ail[_.:-].*|[Mm][Ss]365[_.:-].*|[Mm]365[_.:-].*|[Oo]ffice365[_.:-].*|[Mm]icrosoft365[_.:-].*|[Ee]xchange[_.:-].*|[Mm]essaging[_.:-].*|[Ss]lack[_.:-].*|users_(?:messages|threads|drafts)_.*|(?:send|reply|reply_all|forward|compose|submit|send_draft|delete|trash|archive|move|read|list|search|get|fetch)_[A-Za-z0-9_]*(?:e?mails?|mail_drafts?|email_drafts?|drafts?|gmail|outlook)[A-Za-z0-9_]*|(?:send|reply|replyAll|forward|compose|submit|delete|trash|archive|move|read|list|search|get|fetch)(?:Mail|Email|Draft)s?|[A-Za-z0-9_]*_(?:gmail|outlook)_(?:messages?|e?mails?|threads?|drafts?)[A-Za-z0-9_]*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .agents/scripts/workspace_hooks.py PreToolUse",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|Read|Bash|Task|Agent|WebSearch|WebFetch|mcp__.*|mcp_.*|[Gg]mail[_.:-].*|[Oo]utlook[_.:-].*|[Ee]mail[_.:-].*|[Mm]ail[_.:-].*|[Mm][Ss]365[_.:-].*|[Mm]365[_.:-].*|[Oo]ffice365[_.:-].*|[Mm]icrosoft365[_.:-].*|[Ee]xchange[_.:-].*|[Mm]essaging[_.:-].*|[Ss]lack[_.:-].*|users_(?:messages|threads|drafts)_.*|(?:send|reply|reply_all|forward|compose|submit|send_draft|delete|trash|archive|move|read|list|search|get|fetch)_[A-Za-z0-9_]*(?:e?mails?|mail_drafts?|email_drafts?|drafts?|gmail|outlook)[A-Za-z0-9_]*|(?:send|reply|replyAll|forward|compose|submit|delete|trash|archive|move|read|list|search|get|fetch)(?:Mail|Email|Draft)s?|[A-Za-z0-9_]*_(?:gmail|outlook)_(?:messages?|e?mails?|threads?|drafts?)[A-Za-z0-9_]*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .agents/scripts/workspace_hooks.py PostToolUse",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .agents/scripts/workspace_hooks.py Stop",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
